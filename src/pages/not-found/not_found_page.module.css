@@ -1,0 +1,21 @@
+.jlc-finanzas-not-found {
+  width: var(--jlc-finanzas-content);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 9vw, 7rem);
+}
+
+.jlc-finanzas-not-found h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.04em;
+}
+
+.jlc-finanzas-not-found p {
+  color: var(--jlc-finanzas-muted);
+  line-height: 1.55;
+}
+
+.jlc-finanzas-not-found a {
+  color: var(--jlc-finanzas-accent);
+  text-underline-offset: 0.2em;
+}

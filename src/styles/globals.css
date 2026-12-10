@@ -1,0 +1,57 @@
+:root {
+  --jlc-finanzas-bg: #090f20;
+  --jlc-finanzas-panel: #101d34;
+  --jlc-finanzas-input: #0b1529;
+  --jlc-finanzas-border: #293b58;
+  --jlc-finanzas-divider: #253650;
+  --jlc-finanzas-text: #f3f6fd;
+  --jlc-finanzas-muted: #aab9d1;
+  --jlc-finanzas-accent: #ffc95e;
+  --jlc-finanzas-accent-ink: #251801;
+  --jlc-finanzas-focus: #8db9ff;
+  --jlc-finanzas-error: #ffb0a6;
+  --jlc-finanzas-glow: #132443;
+  --jlc-finanzas-shadow: 0 16px 40px #04091838;
+  --jlc-finanzas-contributed: #80aaff;
+  --jlc-finanzas-gutter: clamp(1rem, 3vw, 1.5rem);
+  --jlc-finanzas-content: min(67.5rem, calc(100% - 2 * var(--jlc-finanzas-gutter)));
+
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+}
+
+:root[data-theme='light'] {
+  --jlc-finanzas-bg: #eef3fb;
+  --jlc-finanzas-panel: #fff;
+  --jlc-finanzas-input: #f7f9fd;
+  --jlc-finanzas-border: #bac9df;
+  --jlc-finanzas-divider: #dce4f1;
+  --jlc-finanzas-text: #101d34;
+  --jlc-finanzas-muted: #435775;
+  --jlc-finanzas-accent: #855002;
+  --jlc-finanzas-accent-ink: #fff;
+  --jlc-finanzas-focus: #225db1;
+  --jlc-finanzas-error: #a42821;
+  --jlc-finanzas-glow: #dceaff;
+  --jlc-finanzas-shadow: 0 16px 40px #1c3b6510;
+  --jlc-finanzas-contributed: #365a9b;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--jlc-finanzas-bg);
+  color: var(--jlc-finanzas-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--jlc-finanzas-focus);
+  outline-offset: 3px;
+}

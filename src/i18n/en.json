@@ -1,0 +1,29 @@
+{
+  "siteName": "Jairo Colón Finance",
+  "homeNav": "Home",
+  "calculatorNav": "Compound interest",
+  "navigation": "Main navigation",
+  "skip": "Skip to content",
+  "language": "Language",
+  "themeLight": "Light theme",
+  "dark": "Dark",
+  "light": "Light",
+  "home": {
+    "title": "Personal and business finance",
+    "description": "Use calculators to project your contributions and plan for your financial goals.",
+    "explore": "Explore calculators",
+    "sampleTitle_one": "{{count}}-year projection",
+    "sampleTitle_other": "{{count}}-year projection",
+    "sampleDescription": "With {{amount}} per day at a {{rate}} effective annual rate.",
+    "contributed": "Contributions",
+    "returns": "Estimated returns",
+    "calculators": "Calculators",
+    "calculatorDescription": "Compare how regular contributions could grow with different amounts, frequencies, rates and time horizons.",
+    "openCalculator": "Open calculator"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Return to the homepage to see the available tools.",
+    "returnHome": "Back to home"
+  }
+}

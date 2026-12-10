@@ -1,0 +1,30 @@
+.jlc-site-footer {
+  border-top: 1px solid var(--jlc-finanzas-divider);
+  color: var(--jlc-finanzas-muted);
+  background: var(--jlc-finanzas-bg);
+}
+
+.jlc-site-footer__inner {
+  width: var(--jlc-finanzas-content);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-block: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.jlc-site-footer__inner small {
+  font-size: inherit;
+}
+
+.jlc-site-footer__inner a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.jlc-site-footer__inner a:hover {
+  color: var(--jlc-finanzas-text);
+}

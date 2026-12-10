@@ -1,0 +1,29 @@
+{
+  "siteName": "Finanzas Jairo Colón",
+  "homeNav": "Inicio",
+  "calculatorNav": "Interés compuesto",
+  "navigation": "Navegación principal",
+  "skip": "Ir al contenido",
+  "language": "Idioma",
+  "themeLight": "Tema claro",
+  "dark": "Oscuro",
+  "light": "Claro",
+  "home": {
+    "title": "Finanzas personales y de negocio",
+    "description": "Usa herramientas de cálculo para proyectar tus aportes y planear tus metas financieras.",
+    "explore": "Explorar calculadoras",
+    "sampleTitle_one": "Proyección a {{count}} año",
+    "sampleTitle_other": "Proyección a {{count}} años",
+    "sampleDescription": "Con {{amount}} diarios al {{rate}} efectivo anual.",
+    "contributed": "Aportado",
+    "returns": "Rendimientos estimados",
+    "calculators": "Calculadoras",
+    "calculatorDescription": "Compara cómo pueden crecer tus aportes periódicos al cambiar el monto, la frecuencia, la tasa y el plazo.",
+    "openCalculator": "Abrir calculadora"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "Puedes volver al inicio para consultar las herramientas disponibles.",
+    "returnHome": "Volver al inicio"
+  }
+}
