@@ -1,0 +1,38 @@
+:global(body) {
+  margin: 0;
+}
+
+.jlc-finanzas-app {
+  min-height: 100vh;
+}
+
+.jlc-finanzas-app__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jlc-finanzas-app__controls select,
+.jlc-finanzas-app__controls button {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--jlc-finanzas-border);
+  border-radius: 0.625rem;
+  background: var(--jlc-finanzas-input);
+  color: var(--jlc-finanzas-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.jlc-finanzas-app__controls select:hover,
+.jlc-finanzas-app__controls button:hover {
+  border-color: var(--jlc-finanzas-focus);
+}
+
+.jlc-finanzas-app__controls select:focus-visible,
+.jlc-finanzas-app__controls button:focus-visible {
+  outline: 2px solid var(--jlc-finanzas-focus);
+  outline-offset: 2px;
+}
