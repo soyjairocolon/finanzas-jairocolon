@@ -18,6 +18,7 @@ export default function SiteHeader({ tema, onToggleTheme }) {
         <nav className={styles['jlc-site-header__nav']} aria-label={t('navigation')}>
           <NavLink to={ROUTES.home} end>{t('homeNav')}</NavLink>
           <NavLink to={ROUTES.compoundInterest}>{t('calculatorNav')}</NavLink>
+          <NavLink to={ROUTES.savings}>{t('ahorros.title')}</NavLink>
         </nav>
 
         <div className={styles['jlc-site-header__controls']}>

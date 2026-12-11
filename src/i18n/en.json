@@ -25,5 +25,37 @@
     "title": "Page not found",
     "description": "Return to the homepage to see the available tools.",
     "returnHome": "Back to home"
+  },
+  "ahorros": {
+    "title": "My savings",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "retry": "Try again",
+    "error": "The request failed. Try again.",
+    "created": "Savings goal saved.",
+    "new": "New savings goal",
+    "name": "Savings goal name",
+    "target": "Target in COP (optional)",
+    "date": "Target date (optional)",
+    "initial": "Opening balance in COP (optional)",
+    "create": "Create savings goal",
+    "total": "Total balance",
+    "balance": "Balance",
+    "goal": "Target",
+    "goalDate": "Target date",
+    "empty": "You have no savings goals yet.",
+    "errors": {
+      "credenciales_invalidas": "Check your email and password.",
+      "demasiados_intentos": "Wait a minute before trying to sign in again.",
+      "sesion_requerida": "Sign in to continue.",
+      "monto_objetivo_invalido": "Enter a valid target amount greater than zero.",
+      "saldo_inicial_invalido": "Enter a valid opening balance in whole pesos.",
+      "fecha_objetivo_invalida": "Check the target date.",
+      "nombre_invalido": "Enter a name with up to 120 characters."
+    }
   }
 }

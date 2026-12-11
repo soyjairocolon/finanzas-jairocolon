@@ -25,5 +25,37 @@
     "title": "Página no encontrada",
     "description": "Puedes volver al inicio para consultar las herramientas disponibles.",
     "returnHome": "Volver al inicio"
+  },
+  "ahorros": {
+    "title": "Mis ahorros",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "loading": "Cargando…",
+    "saving": "Guardando…",
+    "retry": "Volver a intentar",
+    "error": "La solicitud falló. Intenta de nuevo.",
+    "created": "Ahorro guardado.",
+    "new": "Nuevo ahorro",
+    "name": "Nombre del ahorro",
+    "target": "Meta en COP (opcional)",
+    "date": "Fecha objetivo (opcional)",
+    "initial": "Saldo inicial en COP (opcional)",
+    "create": "Crear ahorro",
+    "total": "Saldo total",
+    "balance": "Saldo",
+    "goal": "Meta",
+    "goalDate": "Fecha objetivo",
+    "empty": "Todavía no tienes ahorros.",
+    "errors": {
+      "credenciales_invalidas": "Revisa el correo y la contraseña.",
+      "demasiados_intentos": "Espera un minuto antes de volver a iniciar sesión.",
+      "sesion_requerida": "Inicia sesión para continuar.",
+      "monto_objetivo_invalido": "Escribe un monto objetivo válido y mayor que cero.",
+      "saldo_inicial_invalido": "Escribe un saldo inicial válido en pesos enteros.",
+      "fecha_objetivo_invalida": "Revisa la fecha objetivo.",
+      "nombre_invalido": "Escribe un nombre de hasta 120 caracteres."
+    }
   }
 }
