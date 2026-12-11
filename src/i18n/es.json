@@ -69,6 +69,25 @@
     "updated": "Ahorro actualizado.",
     "deleted": "Ahorro eliminado de tu lista.",
     "progress": "Progreso hacia la meta",
+    "access": {
+      "emailPlaceholder": "nombre@ejemplo.com",
+      "passwordPlaceholder": "Ingresa tu contraseña",
+      "newPasswordPlaceholder": "Mínimo 15 caracteres",
+      "confirmacionPlaceholder": "Repite la nueva contraseña",
+      "showPassword": "Mostrar {{field}}",
+      "hidePassword": "Ocultar {{field}}",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "recover": "Recuperar contraseña",
+      "register": "Crear cuenta",
+      "finishRegister": "Completa tu registro",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "sendLink": "Enviar enlace",
+      "back": "Volver a iniciar sesión",
+      "emailSent": "Si el correo puede usarse para esta solicitud, recibirás un enlace. Revisa también el correo no deseado.",
+      "registered": "Tu cuenta está lista. Inicia sesión con tu correo.",
+      "passwordChanged": "Contraseña actualizada. Inicia sesión con la nueva."
+    },
     "errors": {
       "credenciales_invalidas": "Revisa el correo y la contraseña.",
       "demasiados_intentos": "Espera un minuto antes de volver a iniciar sesión.",
@@ -82,7 +101,11 @@
       "fecha_movimiento_invalida": "Revisa la fecha del movimiento.",
       "nota_invalida": "La nota admite hasta 255 caracteres.",
       "saldo_insuficiente": "El retiro supera el saldo disponible de este ahorro.",
-      "clave_idempotencia_en_uso": "El envío coincide con una operación anterior. Recarga para revisar el listado."
+      "clave_idempotencia_en_uso": "El envío coincide con una operación anterior. Recarga para revisar el listado.",
+      "correo_invalido": "Ingresa un correo electrónico válido.",
+      "enlace_invalido": "El enlace venció o ya se usó. Solicita uno nuevo.",
+      "nueva_clave_invalida": "La contraseña debe tener entre 15 y 128 caracteres.",
+      "claves_distintas": "Las contraseñas deben coincidir."
     }
   }
 }

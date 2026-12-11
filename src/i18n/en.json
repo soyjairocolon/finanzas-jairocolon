@@ -69,6 +69,25 @@
     "updated": "Savings goal updated.",
     "deleted": "Savings goal removed from your list.",
     "progress": "Progress toward the goal",
+    "access": {
+      "emailPlaceholder": "name@example.com",
+      "passwordPlaceholder": "Enter your password",
+      "newPasswordPlaceholder": "At least 15 characters",
+      "confirmacionPlaceholder": "Re-enter your new password",
+      "showPassword": "Show {{field}}",
+      "hidePassword": "Hide {{field}}",
+      "forgot": "Forgot your password?",
+      "recover": "Reset password",
+      "register": "Create account",
+      "finishRegister": "Complete your registration",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "sendLink": "Send link",
+      "back": "Back to sign in",
+      "emailSent": "If the email can be used for this request, you'll receive a link. Check your spam folder too.",
+      "registered": "Your account is ready. Sign in with your email.",
+      "passwordChanged": "Password updated. Sign in with your new password."
+    },
     "errors": {
       "credenciales_invalidas": "Check your email and password.",
       "demasiados_intentos": "Wait a minute before trying to sign in again.",
@@ -82,7 +101,11 @@
       "fecha_movimiento_invalida": "Check the transaction date.",
       "nota_invalida": "Notes can contain up to 255 characters.",
       "saldo_insuficiente": "The withdrawal exceeds this goal's available balance.",
-      "clave_idempotencia_en_uso": "This submission conflicts with an earlier operation. Refresh to review the list."
+      "clave_idempotencia_en_uso": "This submission conflicts with an earlier operation. Refresh to review the list.",
+      "correo_invalido": "Enter a valid email address.",
+      "enlace_invalido": "This link has expired or was already used. Request a new one.",
+      "nueva_clave_invalida": "Your password must have between 15 and 128 characters.",
+      "claves_distintas": "Your passwords must match."
     }
   }
 }

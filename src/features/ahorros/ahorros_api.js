@@ -30,6 +30,14 @@ async function solicitar(ruta, { metodo = "GET", datos, clave, signal } = {}) {
 export const ahorrosApi = {
   sesion: (signal) => solicitar("/v1/auth/me", { signal }),
   iniciar: (datos) => solicitar("/v1/auth/login", { metodo: "POST", datos }),
+  solicitarRegistro: (datos) =>
+    solicitar("/v1/auth/registro", { metodo: "POST", datos }),
+  confirmarRegistro: (datos) =>
+    solicitar("/v1/auth/registro/confirmar", { metodo: "POST", datos }),
+  solicitarRecuperacion: (datos) =>
+    solicitar("/v1/auth/recuperar", { metodo: "POST", datos }),
+  confirmarRecuperacion: (datos) =>
+    solicitar("/v1/auth/recuperar/confirmar", { metodo: "POST", datos }),
   salir: () => solicitar("/v1/auth/logout", { metodo: "POST" }),
   listar: (signal) => solicitar("/v1/ahorros", { signal }),
   crear: (datos, clave) =>

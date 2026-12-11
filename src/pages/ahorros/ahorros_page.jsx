@@ -7,11 +7,25 @@ import { CampoMonto, CamposAhorro, leerDatosAhorro } from "./ahorro_campos.jsx";
 import AhorroCard from "./ahorro_card.jsx";
 import AhorroModal from "./ahorro_modal.jsx";
 import AhorrosSkeleton from "./ahorros_skeleton.jsx";
+import { useLocation, useNavigate } from "react-router-dom";
+import { ROUTES } from "../../app/routes.js";
+import AhorrosAcceso from "./ahorros_acceso.jsx";
 import styles from "./ahorros_page.module.css";
 
 export default function AhorrosPage() {
   const { t, i18n } = useTranslation("site", { keyPrefix: "ahorros" });
+  const { hash } = useLocation();
+  const navegar = useNavigate();
+  const coincidencia = /^#(registro|recuperacion)=([A-Za-z0-9_-]{43})$/.exec(
+    hash,
+  );
+  const enlace = coincidencia
+    ? { tipo: coincidencia[1], token: coincidencia[2] }
+    : null;
+  const mostrarEnlace = Boolean(enlace);
   const [panel, setPanel] = useState(null);
+  const [sesionConfirmada, setSesionConfirmada] = useState(false);
+  const [mensajeAcceso, setMensajeAcceso] = useState(null);
   const [revision, setRevision] = useState(0);
   const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState(null);
@@ -35,6 +49,8 @@ export default function AhorrosPage() {
     async function cargar() {
       try {
         const { usuario } = await ahorrosApi.sesion(signal);
+        if (signal.aborted) return;
+        setSesionConfirmada(true);
         const listado = await ahorrosApi.listar(signal);
         if (!signal.aborted) setPanel({ usuario, ...listado });
       } catch (fallo) {
@@ -52,7 +68,7 @@ export default function AhorrosPage() {
   }, [revision]);
 
   useLayoutEffect(() => {
-    if (!usuarioId) return;
+    if (!usuarioId || mostrarEnlace) return;
 
     const animaciones = gsap.matchMedia();
     animaciones.add("(prefers-reduced-motion: no-preference)", () => {
@@ -68,7 +84,7 @@ export default function AhorrosPage() {
     });
 
     return () => animaciones.revert();
-  }, [usuarioId]);
+  }, [usuarioId, mostrarEnlace]);
 
   useLayoutEffect(() => {
     const elemento = focoPendiente.current;
@@ -98,6 +114,7 @@ export default function AhorrosPage() {
     setAviso(null);
     setErrorCreacion(null);
     setModalNuevo(false);
+    setSesionConfirmada(false);
     setPanel({ usuario: null });
   }
 
@@ -121,18 +138,28 @@ export default function AhorrosPage() {
     }
   }
 
-  function iniciar(evento) {
-    evento.preventDefault();
-    const formulario = new FormData(evento.currentTarget);
+  async function iniciar(datos) {
+    await ahorrosApi.iniciar(datos);
+    setError(null);
+    setMensajeAcceso(null);
+    setSesionConfirmada(true);
+    setPanel(null);
+    recargar();
+  }
 
-    return ejecutar(async () => {
-      await ahorrosApi.iniciar({
-        email: formulario.get("email"),
-        password: formulario.get("password"),
-      });
-      setPanel(null);
-      recargar();
-    });
+  function salirEnlace() {
+    navegar(ROUTES.savings, { replace: true });
+  }
+
+  function completarAcceso(tipo) {
+    setMensajeAcceso(
+      tipo === "registro" ? "access.registered" : "access.passwordChanged",
+    );
+    setError(null);
+    setSesionConfirmada(false);
+    setPanel(null);
+    salirEnlace();
+    recargar();
   }
 
   function salir() {
@@ -169,6 +196,25 @@ export default function AhorrosPage() {
   function alternarModalNuevo(abierto) {
     setErrorCreacion(null);
     setModalNuevo(abierto);
+  }
+
+  const comprobarSesion = !panel && !sesionConfirmada;
+
+  if (enlace || comprobarSesion || panel?.usuario === null) {
+    return (
+      <AhorrosAcceso
+        key={enlace?.token}
+        t={t}
+        idioma={idioma}
+        cargando={comprobarSesion && !enlace}
+        enlace={enlace}
+        mensaje={mensajeAcceso}
+        errorSesion={error}
+        onIniciar={iniciar}
+        onCompletar={completarAcceso}
+        onSalirEnlace={salirEnlace}
+      />
+    );
   }
 
   if (!panel) {
@@ -245,7 +291,7 @@ export default function AhorrosPage() {
         </button>
       )}
 
-      {panel?.usuario === null && (
+      {/* {panel?.usuario === null && (
         <form className={styles["jlc-ahorros__login"]} onSubmit={iniciar}>
           <h2>{t("login")}</h2>
           <fieldset disabled={ocupado}>
@@ -270,7 +316,7 @@ export default function AhorrosPage() {
             <button type="submit">{t(ocupado ? "loading" : "login")}</button>
           </fieldset>
         </form>
-      )}
+      )} */}
 
       {panel?.usuario && (
         <>

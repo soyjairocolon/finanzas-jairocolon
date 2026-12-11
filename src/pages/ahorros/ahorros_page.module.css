@@ -525,10 +525,96 @@
   grid-area: nuevo;
 }
 
-@media (max-width: 48rem) {
-  .jlc-ahorros__skeleton-nuevo {
-    display: block;
-  }
+:global(main):has(> .jlc-ahorros__acceso) {
+  display: grid;
+  align-items: center;
+}
+
+.jlc-ahorros__acceso {
+  justify-items: center;
+}
+
+.jlc-ahorros__login h1 {
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  line-height: 1.15;
+}
+
+.jlc-ahorros__clave {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.jlc-ahorros__acceso-skeleton {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.jlc-ahorros__campo-clave {
+  position: relative;
+}
+
+.jlc-ahorros__campo-clave input {
+  padding-inline-end: 3.25rem;
+}
+
+.jlc-ahorros button.jlc-ahorros__ver-clave {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jlc-finanzas-muted);
+}
+
+.jlc-ahorros button.jlc-ahorros__ver-clave:hover:not(:disabled) {
+  color: var(--jlc-finanzas-text);
+}
+
+.jlc-ahorros__icono-ojo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 0.8rem;
+  border: 1.5px solid currentColor;
+  border-radius: 70% 30%;
+  transform: rotate(15deg);
+}
+
+.jlc-ahorros__icono-ojo::before {
+  content: "";
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.jlc-ahorros__icono-ojo-linea {
+  position: absolute;
+  width: 1.35rem;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 1px var(--jlc-finanzas-input);
+  transform: rotate(30deg);
+}
+
+.jlc-ahorros button.jlc-ahorros__acceso-enlace {
+  min-height: 2.75rem;
+  justify-self: center;
+  padding: 0 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--jlc-finanzas-contributed);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.jlc-ahorros button.jlc-ahorros__acceso-submit {
+  justify-self: stretch;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -565,6 +651,10 @@
 
   .jlc-ahorros__sidebar {
     display: none;
+  }
+
+  .jlc-ahorros__skeleton-nuevo {
+    display: block;
   }
 }
 
