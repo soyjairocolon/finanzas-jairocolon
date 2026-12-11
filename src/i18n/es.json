@@ -68,6 +68,7 @@
     "withdrawalSaved": "Retiro registrado.",
     "updated": "Ahorro actualizado.",
     "deleted": "Ahorro eliminado de tu lista.",
+    "progress": "Progreso hacia la meta",
     "errors": {
       "credenciales_invalidas": "Revisa el correo y la contraseña.",
       "demasiados_intentos": "Espera un minuto antes de volver a iniciar sesión.",

@@ -68,6 +68,7 @@
     "withdrawalSaved": "Withdrawal recorded.",
     "updated": "Savings goal updated.",
     "deleted": "Savings goal removed from your list.",
+    "progress": "Progress toward the goal",
     "errors": {
       "credenciales_invalidas": "Check your email and password.",
       "demasiados_intentos": "Wait a minute before trying to sign in again.",

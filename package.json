@@ -10,6 +10,7 @@
     "deploy": "npm run build && node scripts/publicar-hostinger.mjs"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
     "i18next": "^25.8.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
