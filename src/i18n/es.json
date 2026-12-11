@@ -84,6 +84,7 @@
       "confirmPassword": "Confirmar contraseña",
       "sendLink": "Enviar enlace",
       "back": "Volver a iniciar sesión",
+      "registrationReceived": "Si ya tienes una cuenta con este correo, inicia sesión. Si el correo aún no está registrado, recibirás un enlace para completar el registro.",
       "emailSent": "Si el correo puede usarse para esta solicitud, recibirás un enlace. Revisa también el correo no deseado.",
       "registered": "Tu cuenta está lista. Inicia sesión con tu correo.",
       "passwordChanged": "Contraseña actualizada. Inicia sesión con la nueva."

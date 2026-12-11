@@ -75,6 +75,7 @@ export default function AhorrosAcceso({
   const [error, setError] = useState(null);
   const [enviado, setEnviado] = useState(false);
   const [mostrarMensajeInicial, setMostrarMensajeInicial] = useState(true);
+  const registroEnviado = enviado && modo === "registro";
   const opcion = opciones[enlace?.tipo ?? modo];
   const titulo = enlace ? opcion.tituloConfirmar : (opcion?.titulo ?? "login");
   const codigoError = error || (mostrarMensajeInicial && errorSesion);
@@ -168,7 +169,15 @@ export default function AhorrosAcceso({
               {t(`errors.${codigoError}`, { defaultValue: t("error") })}
             </p>
           )}
-          {enviado && <p role="status">{t("access.emailSent")}</p>}
+          {enviado && (
+            <p role="status">
+              {t(
+                registroEnviado
+                  ? "access.registrationReceived"
+                  : "access.emailSent",
+              )}
+            </p>
+          )}
           {mensaje && mostrarMensajeInicial && (
             <p role="status">{t(mensaje)}</p>
           )}
@@ -232,7 +241,13 @@ export default function AhorrosAcceso({
               type="button"
               onClick={() => cambiarModo(opcion ? "login" : "registro")}
             >
-              {t(opcion ? "access.back" : "access.register")}
+              {t(
+                registroEnviado
+                  ? "login"
+                  : opcion
+                    ? "access.back"
+                    : "access.register",
+              )}
             </button>
           </fieldset>
         </form>

@@ -84,6 +84,7 @@
       "confirmPassword": "Confirm password",
       "sendLink": "Send link",
       "back": "Back to sign in",
+      "registrationReceived": "If you already have an account with this email, sign in. If the email is not registered yet, you will receive a link to complete your registration.",
       "emailSent": "If the email can be used for this request, you'll receive a link. Check your spam folder too.",
       "registered": "Your account is ready. Sign in with your email.",
       "passwordChanged": "Password updated. Sign in with your new password."
