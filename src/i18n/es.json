@@ -48,6 +48,26 @@
     "goal": "Meta",
     "goalDate": "Fecha objetivo",
     "empty": "Todavía no tienes ahorros.",
+    "addDeposit": "Agregar aporte",
+    "addWithdrawal": "Registrar retiro",
+    "deposit": "Aporte",
+    "withdrawal": "Retiro",
+    "amount": "Monto en COP",
+    "movementDate": "Fecha del movimiento",
+    "note": "Nota (opcional)",
+    "edit": "Editar ahorro",
+    "delete": "Eliminar ahorro",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": "Confirmar eliminación",
+    "confirmDelete": "El ahorro saldrá de tu lista y {{amount}} dejará de contar en el saldo total. Sus movimientos se conservarán.",
+    "history": "Movimientos",
+    "noMovements": "Este ahorro todavía no tiene movimientos.",
+    "depositSaved": "Aporte registrado.",
+    "withdrawalSaved": "Retiro registrado.",
+    "updated": "Ahorro actualizado.",
+    "deleted": "Ahorro eliminado de tu lista.",
     "errors": {
       "credenciales_invalidas": "Revisa el correo y la contraseña.",
       "demasiados_intentos": "Espera un minuto antes de volver a iniciar sesión.",
@@ -55,7 +75,13 @@
       "monto_objetivo_invalido": "Escribe un monto objetivo válido y mayor que cero.",
       "saldo_inicial_invalido": "Escribe un saldo inicial válido en pesos enteros.",
       "fecha_objetivo_invalida": "Revisa la fecha objetivo.",
-      "nombre_invalido": "Escribe un nombre de hasta 120 caracteres."
+      "nombre_invalido": "Escribe un nombre de hasta 120 caracteres.",
+      "ahorro_no_encontrado": "Este ahorro ya no está disponible. Recarga para actualizar el listado.",
+      "monto_movimiento_invalido": "Escribe un monto mayor que cero en pesos enteros.",
+      "fecha_movimiento_invalida": "Revisa la fecha del movimiento.",
+      "nota_invalida": "La nota admite hasta 255 caracteres.",
+      "saldo_insuficiente": "El retiro supera el saldo disponible de este ahorro.",
+      "clave_idempotencia_en_uso": "El envío coincide con una operación anterior. Recarga para revisar el listado."
     }
   }
 }

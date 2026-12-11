@@ -48,6 +48,26 @@
     "goal": "Target",
     "goalDate": "Target date",
     "empty": "You have no savings goals yet.",
+    "addDeposit": "Add contribution",
+    "addWithdrawal": "Record withdrawal",
+    "deposit": "Contribution",
+    "withdrawal": "Withdrawal",
+    "amount": "Amount in COP",
+    "movementDate": "Transaction date",
+    "note": "Note (optional)",
+    "edit": "Edit savings goal",
+    "delete": "Delete savings goal",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm deletion",
+    "confirmDelete": "This goal will leave your list and {{amount}} will be removed from the total balance. Its transactions will be retained.",
+    "history": "Transactions",
+    "noMovements": "This savings goal has no transactions yet.",
+    "depositSaved": "Contribution recorded.",
+    "withdrawalSaved": "Withdrawal recorded.",
+    "updated": "Savings goal updated.",
+    "deleted": "Savings goal removed from your list.",
     "errors": {
       "credenciales_invalidas": "Check your email and password.",
       "demasiados_intentos": "Wait a minute before trying to sign in again.",
@@ -55,7 +75,13 @@
       "monto_objetivo_invalido": "Enter a valid target amount greater than zero.",
       "saldo_inicial_invalido": "Enter a valid opening balance in whole pesos.",
       "fecha_objetivo_invalida": "Check the target date.",
-      "nombre_invalido": "Enter a name with up to 120 characters."
+      "nombre_invalido": "Enter a name with up to 120 characters.",
+      "ahorro_no_encontrado": "This savings goal is no longer available. Refresh to update the list.",
+      "monto_movimiento_invalido": "Enter a positive amount in whole pesos.",
+      "fecha_movimiento_invalida": "Check the transaction date.",
+      "nota_invalida": "Notes can contain up to 255 characters.",
+      "saldo_insuficiente": "The withdrawal exceeds this goal's available balance.",
+      "clave_idempotencia_en_uso": "This submission conflicts with an earlier operation. Refresh to review the list."
     }
   }
 }

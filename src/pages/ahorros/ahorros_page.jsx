@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ahorrosApi } from "../../features/ahorros/ahorros_api.js";
 import { formatearCOP } from "../../shared/formato.js";
+import { CampoMonto, CamposAhorro, leerDatosAhorro } from "./ahorro_campos.jsx";
+import AhorroCard from "./ahorro_card.jsx";
 import styles from "./ahorros_page.module.css";
 
 export default function AhorrosPage() {
@@ -10,7 +12,7 @@ export default function AhorrosPage() {
   const [revision, setRevision] = useState(0);
   const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState(null);
-  const [guardado, setGuardado] = useState(false);
+  const [aviso, setAviso] = useState(null);
   const intento = useRef(null);
   const idioma = i18n.resolvedLanguage;
   const dinero = (valor) => formatearCOP(BigInt(valor), idioma);
@@ -43,16 +45,29 @@ export default function AhorrosPage() {
     setRevision((anterior) => anterior + 1);
   }
 
+  function registrarCambio(mensaje) {
+    setError(null);
+    setAviso(mensaje);
+    recargar();
+  }
+
+  function caducarSesion() {
+    intento.current = null;
+    setAviso(null);
+    setError("sesion_requerida");
+    setPanel({ usuario: null });
+  }
+
   async function ejecutar(accion) {
     setOcupado(true);
     setError(null);
-    setGuardado(false);
+    setAviso(null);
 
     try {
       await accion();
     } catch (fallo) {
-      setError(fallo.codigo || "error");
-      if (fallo.codigo === "sesion_requerida") setPanel({ usuario: null });
+      if (fallo.codigo === "sesion_requerida") caducarSesion();
+      else setError(fallo.codigo || "error");
     } finally {
       setOcupado(false);
     }
@@ -83,9 +98,7 @@ export default function AhorrosPage() {
     evento.preventDefault();
     const formulario = new FormData(evento.currentTarget);
     const datos = {
-      nombre: formulario.get("nombre").trim(),
-      monto_objetivo: formulario.get("monto_objetivo") || null,
-      fecha_objetivo: formulario.get("fecha_objetivo") || null,
+      ...leerDatosAhorro(formulario),
       saldo_inicial: formulario.get("saldo_inicial") || "0",
     };
 
@@ -97,8 +110,7 @@ export default function AhorrosPage() {
 
       await ahorrosApi.crear(datos, intento.current.clave);
       intento.current = null;
-      setGuardado(true);
-      recargar();
+      registrarCambio("created");
     });
   }
 
@@ -123,7 +135,7 @@ export default function AhorrosPage() {
           {t(`errors.${codigoError}`, { defaultValue: t("error") })}
         </p>
       )}
-      {guardado && <p role="status">{t("created")}</p>}
+      {aviso && <p role="status">{t(aviso)}</p>}
       {!panel && <p role="status">{t("loading")}</p>}
       {panel?.error && (
         <button type="button" onClick={recargar}>
@@ -171,25 +183,14 @@ export default function AhorrosPage() {
           {panel.ahorros.length > 0 && (
             <ul className={styles["jlc-ahorros__lista"]}>
               {panel.ahorros.map((ahorro) => (
-                <li className={styles["jlc-ahorros__panel"]} key={ahorro.id}>
-                  <h2>{ahorro.nombre}</h2>
-                  <p>
-                    {t("balance")} <strong>{dinero(ahorro.saldo)}</strong>
-                  </p>
-                  {ahorro.monto_objetivo !== null && (
-                    <p>
-                      {t("goal")} {dinero(ahorro.monto_objetivo)}
-                    </p>
-                  )}
-                  {ahorro.fecha_objetivo && (
-                    <p>
-                      {t("goalDate")}{" "}
-                      <time dateTime={ahorro.fecha_objetivo}>
-                        {ahorro.fecha_objetivo}
-                      </time>
-                    </p>
-                  )}
-                </li>
+                <AhorroCard
+                  key={ahorro.id}
+                  ahorro={ahorro}
+                  dinero={dinero}
+                  t={t}
+                  onCambiar={registrarCambio}
+                  onSesionCaducada={caducarSesion}
+                />
               ))}
             </ul>
           )}
@@ -197,37 +198,8 @@ export default function AhorrosPage() {
           <form className={styles["jlc-ahorros__panel"]} onSubmit={crear}>
             <h2>{t("new")}</h2>
             <fieldset disabled={ocupado}>
-              <label>
-                {t("name")}
-                <input name="nombre" maxLength={120} required />
-              </label>
-              <label>
-                {t("target")}
-                <input
-                  name="monto_objetivo"
-                  inputMode="numeric"
-                  pattern="[0-9]+"
-                  maxLength={19}
-                />
-              </label>
-              <label>
-                {t("date")}
-                <input
-                  name="fecha_objetivo"
-                  type="date"
-                  min="1000-01-01"
-                  max="9999-12-31"
-                />
-              </label>
-              <label>
-                {t("initial")}
-                <input
-                  name="saldo_inicial"
-                  inputMode="numeric"
-                  pattern="[0-9]+"
-                  maxLength={19}
-                />
-              </label>
+              <CamposAhorro t={t} />
+              <CampoMonto t={t} etiqueta="initial" nombre="saldo_inicial" />
               <button type="submit">{t(ocupado ? "saving" : "create")}</button>
             </fieldset>
           </form>

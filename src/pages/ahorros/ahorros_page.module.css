@@ -16,6 +16,7 @@
 
 .jlc-ahorros h1,
 .jlc-ahorros h2,
+.jlc-ahorros h3,
 .jlc-ahorros p {
   margin: 0;
 }
@@ -83,7 +84,8 @@
 
 .jlc-ahorros__lista {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -92,4 +94,44 @@
 
 .jlc-ahorros__error {
   color: var(--jlc-finanzas-error);
+}
+
+.jlc-ahorros__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.jlc-ahorros button.jlc-ahorros__secundario,
+.jlc-ahorros button.jlc-ahorros__peligro {
+  background: var(--jlc-finanzas-input);
+  color: var(--jlc-finanzas-text);
+}
+
+.jlc-ahorros button.jlc-ahorros__peligro {
+  color: var(--jlc-finanzas-error);
+}
+
+.jlc-ahorros__detalle {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--jlc-finanzas-border);
+}
+
+.jlc-ahorros__movimientos {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.jlc-ahorros__movimientos li + li {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--jlc-finanzas-border);
+}
+
+.jlc-ahorros__movimientos time {
+  color: var(--jlc-finanzas-muted);
 }

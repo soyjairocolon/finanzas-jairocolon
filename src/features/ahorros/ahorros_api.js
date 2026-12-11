@@ -34,4 +34,14 @@ export const ahorrosApi = {
   listar: (signal) => solicitar("/v1/ahorros", { signal }),
   crear: (datos, clave) =>
     solicitar("/v1/ahorros", { metodo: "POST", datos, clave }),
+  editar: (id, datos) =>
+    solicitar(`/v1/ahorros/${id}`, { metodo: "PATCH", datos }),
+  eliminar: (id) => solicitar(`/v1/ahorros/${id}`, { metodo: "DELETE" }),
+  movimientos: (id) => solicitar(`/v1/ahorros/${id}/movimientos`),
+  registrarMovimiento: (id, datos, clave) =>
+    solicitar(`/v1/ahorros/${id}/movimientos`, {
+      metodo: "POST",
+      datos,
+      clave,
+    }),
 };
